@@ -94,12 +94,13 @@ fn probe_render_hides_line_numbers_when_disabled() {
         out.contains("BETA"),
         "the changed line still renders:\n{out}"
     );
-    assert!(
-        !out.contains("2 ") || !out.lines().any(|l| l.trim_start().starts_with("2 ") && l.contains("BETA")),
-        "no line number may prefix the changed line:\n{out}"
-    );
     // The change bar still marks the added line.
     let beta_line = out.lines().find(|l| l.contains("BETA")).expect("BETA row");
+    let stripped = beta_line.trim_start_matches([' ', '▌', '│']);
+    assert!(
+        !stripped.starts_with('2'),
+        "no line number may prefix the changed line:\n{beta_line}\n---\n{out}"
+    );
     assert!(
         beta_line.contains('▌') || beta_line.contains('+') || beta_line.contains('▎'),
         "the change bar survives with numbers hidden:\n{beta_line}"
@@ -112,8 +113,9 @@ fn probe_render_shows_line_numbers_by_default() {
     let app = edited_app();
     let out = render(&app);
     let beta_line = out.lines().find(|l| l.contains("BETA")).expect("BETA row");
+    let stripped = beta_line.trim_start_matches([' ', '▌', '│']);
     assert!(
-        beta_line.trim_start().starts_with('2'),
+        stripped.starts_with('2'),
         "the default gutter numbers the changed line:\n{beta_line}\n---\n{out}"
     );
 }
