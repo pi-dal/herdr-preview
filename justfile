@@ -18,6 +18,10 @@ fmt-check:
 lint:
     mise exec rust@1.97.1 -- cargo clippy --all-targets --all-features -- -D warnings
 
+# mechanical checks over specs, versions, and banned git invocations (scripts/spec_lint.py)
+spec-lint:
+    python3 scripts/spec_lint.py
+
 # run the test suite
 test:
     mise exec rust@1.97.1 -- cargo test --all-features
@@ -50,5 +54,5 @@ qa-restore:
     echo "restored release binary at $bin"
 
 # everything CI runs, locally
-ci: fmt-check lint test
+ci: fmt-check lint spec-lint test
     mise exec rust@1.97.1 -- cargo build --release --locked

@@ -26,6 +26,9 @@ jobs:
       - name: Format
         run: cargo fmt --all --check
 
+      - name: Spec lint (scripts/spec_lint.py)
+        run: python3 scripts/spec_lint.py
+
       - name: Clippy
         run: cargo clippy --all-targets --all-features -- -D warnings
 
