@@ -2115,6 +2115,59 @@ mod tests {
         assert!(!painted.contains('\u{85}'));
         assert!(!painted.contains('\u{202e}'));
     }
+
+    /// Measuring (`row_height`) and painting (`render_row`) must agree for every gutter
+    /// width, including zero. Regression test for the failure mode a dynamic gutter width
+    /// invites: painting a non-empty prefix (bar + separator) while measuring with zero
+    /// width, so wrapped rows measure shorter than they paint and scroll/hit-test geometry
+    /// desyncs from the screen.
+    #[test]
+    fn painted_rows_match_measured_height_at_any_gutter_width() {
+        use super::{RowLayout, RowState, render_row, row_height};
+        use crate::diff::{Row, Span as DSpan};
+        let pal = crate::theme::resolve(None).palette;
+        let rgb: crate::diff::Rgb = (0xaa, 0xbb, 0xcc);
+        let long: String =
+            "alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima".to_string();
+        for gutter_w in [0_usize, 1, 3, 5] {
+            for wrap in [true, false] {
+                let row = Row::Insertion {
+                    new_no: 7,
+                    spans: vec![DSpan { text: long.clone(), color: rgb }],
+                    emphasis: vec![],
+                };
+                let width = 40_usize;
+                let measured = row_height(&row, gutter_w, width, wrap);
+                let layout = RowLayout {
+                    gutter_w,
+                    width,
+                    h_scroll: 0,
+                    wrap,
+                    focused: true,
+                    pal: &pal,
+                    find: None,
+                };
+                let state = RowState { commented: false, cursor: false, selected: false };
+                let painted = render_row(&row, layout, state);
+                assert_eq!(
+                    painted.len(),
+                    measured,
+                    "painted rows must equal measured height (gutter_w={gutter_w}, wrap={wrap})"
+                );
+                // With wrap on every painted line fits the frame; with wrap off the line
+                // is deliberately wider (h_scroll crops it), so the fit check is wrap-only.
+                if wrap {
+                    for line in &painted {
+                        assert!(
+                            line.width() <= width,
+                            "no wrapped line exceeds the frame width (gutter_w={gutter_w}, line width {})",
+                            line.width()
+                        );
+                    }
+                }
+            }
+        }
+    }
 }
 
 /// The key glyph and label for a footer action; an empty label renders the glyph alone. The

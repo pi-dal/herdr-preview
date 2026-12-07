@@ -1,0 +1,158 @@
+{
+ "diff-line-numbers-A-1": {
+  "opened": {
+   "specs/config.md": 3,
+   "specs/diff-view.md": 7
+  },
+  "leaks": [],
+  "tool_calls": 169,
+  "tokens": {
+   "input": 177846,
+   "output": 43872,
+   "cacheRead": 5553888,
+   "cacheWrite": 0,
+   "totalTokens": 5775606,
+   "reasoning": 0
+  },
+  "wallclock_s": 859
+ },
+ "diff-line-numbers-A-2": {
+  "opened": {
+   "specs/config.md": 11,
+   "specs/diff-view.md": 4
+  },
+  "leaks": [],
+  "tool_calls": 122,
+  "tokens": {
+   "input": 185917,
+   "output": 43850,
+   "cacheRead": 4355392,
+   "cacheWrite": 0,
+   "totalTokens": 4585159,
+   "reasoning": 0
+  },
+  "wallclock_s": 511
+ },
+ "diff-line-numbers-A-3": {
+  "opened": {
+   "specs/config.md": 4,
+   "specs/diff-view.md": 8,
+   "specs/tui.md": 4
+  },
+  "leaks": [],
+  "tool_calls": 125,
+  "tokens": {
+   "input": 139609,
+   "output": 26709,
+   "cacheRead": 2868800,
+   "cacheWrite": 0,
+   "totalTokens": 3035118,
+   "reasoning": 0
+  },
+  "wallclock_s": 353
+ },
+ "diff-line-numbers-B-1": {
+  "opened": {
+   "README.md": 3,
+   "specs/config.md": 11,
+   "specs/diff-view.md": 21
+  },
+  "leaks": [],
+  "tool_calls": 180,
+  "tokens": {
+   "input": 161051,
+   "output": 42151,
+   "cacheRead": 5236960,
+   "cacheWrite": 0,
+   "totalTokens": 5440162,
+   "reasoning": 0
+  },
+  "wallclock_s": 415
+ },
+ "diff-line-numbers-B-2": {
+  "opened": {
+   "specs/diff-view.md": 3
+  },
+  "leaks": [],
+  "tool_calls": 149,
+  "tokens": {
+   "input": 203291,
+   "output": 33533,
+   "cacheRead": 5073056,
+   "cacheWrite": 0,
+   "totalTokens": 5309880,
+   "reasoning": 0
+  },
+  "wallclock_s": 407
+ },
+ "diff-line-numbers-B-3": {
+  "opened": {
+   "AGENTS.md": 3,
+   "specs/AGENTS.md": 3,
+   "specs/config.md": 14,
+   "specs/diff-view.md": 6
+  },
+  "leaks": [],
+  "tool_calls": 203,
+  "tokens": {
+   "input": 215789,
+   "output": 54492,
+   "cacheRead": 8646752,
+   "cacheWrite": 0,
+   "totalTokens": 8917033,
+   "reasoning": 0
+  },
+  "wallclock_s": 619
+ },
+ "diff-line-numbers-C-1": {
+  "opened": {
+   "specs/diff-view.md": 13
+  },
+  "leaks": [],
+  "tool_calls": 147,
+  "tokens": {
+   "input": 191819,
+   "output": 48702,
+   "cacheRead": 5067808,
+   "cacheWrite": 0,
+   "totalTokens": 5308329,
+   "reasoning": 0
+  },
+  "wallclock_s": 496
+ },
+ "diff-line-numbers-C-2": {
+  "opened": {
+   "specs/config.md": 7,
+   "specs/diff-view.md": 11
+  },
+  "leaks": [],
+  "tool_calls": 184,
+  "tokens": {
+   "input": 193590,
+   "output": 48996,
+   "cacheRead": 5409696,
+   "cacheWrite": 0,
+   "totalTokens": 5652282,
+   "reasoning": 0
+  },
+  "wallclock_s": 527
+ },
+ "diff-line-numbers-C-3": {
+  "opened": {
+   "specs/config.md": 3,
+   "specs/diff-view.md": 4,
+   "specs/herdr-host.md": 4
+  },
+  "leaks": [],
+  "tool_calls": 225,
+  "tokens": {
+   "input": 238128,
+   "output": 52681,
+   "cacheRead": 8409088,
+   "cacheWrite": 0,
+   "totalTokens": 8699897,
+   "reasoning": 0
+  },
+  "wallclock_s": 690
+ }
+}

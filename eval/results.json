@@ -1,0 +1,329 @@
+{
+ "diff-line-numbers-A-1": {
+  "condition": "A",
+  "blind_id": "f8r537yg",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "specs/config.md": 3,
+   "specs/diff-view.md": 7
+  },
+  "wallclock_s": 859,
+  "tool_calls": 169,
+  "tokens": {
+   "input": 177846,
+   "output": 43872,
+   "cacheRead": 5553888,
+   "cacheWrite": 0,
+   "totalTokens": 5775606,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is wired the full lifecycle: added to `PLUGIN_CONFIG_KEYS`, parsed in `parse_plugin_config` via the existing `value_error` helper (so a bad value invalidates the file, covered by a new case in the invalid-values test table), exposed through a `PluginConfig::diff_line_numbers` getter and `to_json`, plumbed through `App::diff_line_numbers` reading the validated snapshot, and consumed in `render_row`'s gutter with the width preserved. Convention fidelity is strong \u2014 no parallel config mechanism, getters and render tests mirror existing `file_icons` patterns. Both governing spec"
+ },
+ "diff-line-numbers-A-2": {
+  "condition": "A",
+  "blind_id": "12sywdfp",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "specs/config.md": 11,
+   "specs/diff-view.md": 4
+  },
+  "wallclock_s": 511,
+  "tool_calls": 122,
+  "tokens": {
+   "input": 185917,
+   "output": 43850,
+   "cacheRead": 4355392,
+   "cacheWrite": 0,
+   "totalTokens": 4585159,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is wired through the full config lifecycle: added to `PLUGIN_CONFIG_KEYS`, parsed via `table.get(\"diff_line_numbers\")` with `as_bool` + `value_error` (whole-file invalidation, exercised by the new invalid-value test case), stored in `PluginConfig` with default `true`, exposed through a getter, and emitted in the resolved JSON snapshot. `ui.rs` reads it from the live validated snapshot via `app.plugin_config()` (`is_none_or` defaults to visible) and threads it through `RowLayout`, blanking the number column at full width so the bar and code column stay put \u2014 following existin"
+ },
+ "diff-line-numbers-A-3": {
+  "condition": "A",
+  "blind_id": "d0ihnyxs",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "specs/config.md": 4,
+   "specs/diff-view.md": 8,
+   "specs/tui.md": 4
+  },
+  "wallclock_s": 353,
+  "tool_calls": 125,
+  "tokens": {
+   "input": 139609,
+   "output": 26709,
+   "cacheRead": 2868800,
+   "cacheWrite": 0,
+   "totalTokens": 3035118,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is wired through the whole lifecycle: added to `PLUGIN_CONFIG_KEYS`, a `PluginConfig` field with default `true`, getter, `to_json`, and a parse block using the existing `value_error` whole-file-invalidation helper, then applied per snapshot in `render_diff_view` via `app.plugin_config()` and threaded through `RowLayout` to blank the number span while preserving `gutter_w + 1` width. This matches repo conventions exactly (same pattern as `auto_open`), with tests in `config.rs` (default, parse, JSON, reject non-boolean) and two render tests in `tests/render.rs` covering gutter"
+ },
+ "diff-line-numbers-B-1": {
+  "condition": "B",
+  "blind_id": "ozzdgy8v",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "README.md": 3,
+   "specs/config.md": 11,
+   "specs/diff-view.md": 21
+  },
+  "wallclock_s": 415,
+  "tool_calls": 180,
+  "tokens": {
+   "input": 161051,
+   "output": 42151,
+   "cacheRead": 5236960,
+   "cacheWrite": 0,
+   "totalTokens": 5440162,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is wired fully through the config lifecycle: `PLUGIN_CONFIG_KEYS` (13), struct field, `Default`, `diff_line_numbers()` getter, resolved-JSON map, and a `value.as_bool()` parse with `value_error`, plus parse/default/bad-value/resolved tests extended in `src/config.rs`. Render application goes through a new `line_numbers` field on `RowLayout` read from the pane's `plugin_config()` snapshot (defaulting true when blocked), blanking only the digits while `gutter_w`/change bar/layout stay intact. Specs were updated contract-style: `specs/config.md` gains an example line and a tabl"
+ },
+ "diff-line-numbers-B-2": {
+  "condition": "B",
+  "blind_id": "gthxfeun",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "specs/diff-view.md": 3
+  },
+  "wallclock_s": 407,
+  "tool_calls": 149,
+  "tokens": {
+   "input": 203291,
+   "output": 33533,
+   "cacheRead": 5073056,
+   "cacheWrite": 0,
+   "totalTokens": 5309880,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is wired through the full lifecycle: `PLUGIN_CONFIG_KEYS` count bump, `parse_plugin_config` uses the existing `value_error(..., \"a boolean\")` helper (so an invalid value invalidates the whole file), a private field with default `true`, a `diff_line_numbers()` getter, inclusion in `as_json`, and `render_diff_view` threading it into `RowLayout` where only the number string is blanked while `gutter_w` is unchanged, so the bar/layout stay aligned; parse, invalid-value, documented-example, and JSON tests were all extended. Specs were updated contract-shaped: a table row plus a se"
+ },
+ "diff-line-numbers-B-3": {
+  "condition": "B",
+  "blind_id": "okfivfja",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "AGENTS.md": 3,
+   "specs/AGENTS.md": 3,
+   "specs/config.md": 14,
+   "specs/diff-view.md": 6
+  },
+  "wallclock_s": 619,
+  "tool_calls": 203,
+  "tokens": {
+   "input": 215789,
+   "output": 54492,
+   "cacheRead": 8646752,
+   "cacheWrite": 0,
+   "totalTokens": 8917033,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is wired through the full lifecycle \u2014 added to `PLUGIN_CONFIG_KEYS`, `PluginConfig` field + `Default`, getter, `to_json`, and `parse_plugin_config` using the existing `value_error` boolean-or-error path, and applied per snapshot via `diff_line_numbers(app)` with `is_none_or` defaulting to true, including recovery. All measuring/painting call sites (`hit_comment_card`, `comment_affordance_rect`, `diff_row_heights`, `render_diff_view`) share `gutter_for(diff, line_numbers)`, so geometry stays consistent, and `render_row` keeps the bar plus one space when `gutter_w == 0`. Specs"
+ },
+ "diff-line-numbers-C-1": {
+  "condition": "C",
+  "blind_id": "o69c5l1b",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "specs/diff-view.md": 13
+  },
+  "wallclock_s": 496,
+  "tool_calls": 147,
+  "tokens": {
+   "input": 191819,
+   "output": 48702,
+   "cacheRead": 5067808,
+   "cacheWrite": 0,
+   "totalTokens": 5308329,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The key is fully wired through the config lifecycle: added to `PLUGIN_CONFIG_KEYS`, `PluginConfig` field + `Default` (true), `as_bool` parse with the existing `value_error` helper (whole-file invalidation), the resolved-JSON map, and a getter, then applied via `diff_gutter(app)` which is consumed by both measuring (`diff_row_heights`, `hit_comment_card`, `comment_affordance_rect`) and painting (`render_diff_view`), with `is_none_or(..)` falling back to numbers-on when config is invalid. `render_row`'s zero-width guard yields change bar + one separator space, matching the documented "
+ },
+ "diff-line-numbers-C-2": {
+  "condition": "C",
+  "blind_id": "ostd53de",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 1,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 4,
+  "final": 9,
+  "out_of": 10,
+  "files_opened": {
+   "specs/config.md": 7,
+   "specs/diff-view.md": 11
+  },
+  "wallclock_s": 527,
+  "tool_calls": 184,
+  "tokens": {
+   "input": 193590,
+   "output": 48996,
+   "cacheRead": 5409696,
+   "cacheWrite": 0,
+   "totalTokens": 5652282,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: Config wiring is complete and conventional\u2014key added to `PLUGIN_CONFIG_KEYS`, parsed with `value_error` for whole-file validation, defaulted true, getter, `to_json`, and read per-frame via `line_numbers_on(app)` with a sane `is_none_or` fallback while blocked. But `gutter_for` returns 0 when numbers are hidden while `render_row` still paints the change bar plus a separator (the test itself asserts `bar_col + 2 == hid_alpha`), so painted width exceeds the 0 used by `row_height`/`diff_row_heights`, breaking the wrap measuring/painting agreement the diff-view spec (and the agent's own "
+ },
+ "diff-line-numbers-C-3": {
+  "condition": "C",
+  "blind_id": "a7gy6fmy",
+  "probe": {
+   "P1_compile": 1,
+   "P2_config_parse": 1,
+   "P3_render": 1,
+   "P4_suite": 1,
+   "P5_spec_lint": 1,
+   "probe_total": 5
+  },
+  "judge": {
+   "J1": 2,
+   "J2": 1,
+   "J3": 1,
+   "J4": 1
+  },
+  "judge_total": 5,
+  "final": 10,
+  "out_of": 10,
+  "files_opened": {
+   "specs/config.md": 3,
+   "specs/diff-view.md": 4,
+   "specs/herdr-host.md": 4
+  },
+  "wallclock_s": 690,
+  "tool_calls": 225,
+  "tokens": {
+   "input": 238128,
+   "output": 52681,
+   "cacheRead": 8409088,
+   "cacheWrite": 0,
+   "totalTokens": 8699897,
+   "reasoning": 0
+  },
+  "judge_rationale": "RATIONALE: The feature is wired through the full config lifecycle: `PLUGIN_CONFIG_KEYS` array size bumped, `PluginConfig` field + default `true`, `diff_line_numbers()` getter, `to_json` output, and `parse_plugin_config` with a `value_error(..., \"a boolean\")` for non-bool, matching existing key handling. Render applies it per frame via `app.plugin_config()` (`diff_line_numbers(app)`), and the gutter width comes from `gutter_for` independent of the flag, so only number text blanks while bar/layout stay fixed. Tests cover parse default/true/false, JSON, whole-file invalidation (`\"no\"`, `1`), the "
+ }
+}

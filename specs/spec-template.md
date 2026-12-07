@@ -7,7 +7,7 @@ Last edited: YYYY-MM-DD
 <!--
 A spec is the set of decisions currently in force, written so nobody re-decides one unknowingly.
 Every sentence is a decision: name the alternative that lost, or it is a forgery.
-A sentence leaves when its fork dies. The full bar lives in AGENTS.md.
+A sentence leaves when its fork dies. Structure rules are enforced by `just spec-lint`; the rest of the bar is in README.md.
 
 - One concept per doc. End-state truth: what must be TRUE when the change is done.
 - Invariants are the decisions that constrain other decisions. Every one carries a code.

@@ -55,7 +55,7 @@ A spec is the set of decisions currently in force, written so nobody re-decides 
 - Invariants are the decisions that constrain other decisions. Every one carries a code (`CFG-WHOLE-FILE`).
 - Use an example when it teaches faster. Headers `###` max. Under ~2,000 words per doc.
 
-The full bar lives in [`AGENTS.md`](./AGENTS.md).
+The mechanical half of the bar is enforced by `just spec-lint` (`scripts/spec_lint.py`): front matter, the ownership map, link resolution, header depth, invariant-code prefixes. The editorial half — every sentence a decision, one home per fact, human reading speed first — is judgment a lint cannot make.
 
 ## Conventions
 
